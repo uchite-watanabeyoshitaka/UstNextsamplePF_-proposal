@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UstNext - サービス提案書</title>
+<style>
+/* ===== RESET & BASE ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Hiragino Sans','Noto Sans JP',sans-serif;color:#1a1a2e;line-height:1.7;background:#f8f9fc}
+
+/* ===== CSS VARIABLES ===== */
+:root{
+  --primary:#0d6e3f;--primary-light:#e8f5ee;--primary-dark:#094d2c;
+  --accent:#1a73e8;--accent-light:#e3f0ff;
+  --orange:#e67e22;--orange-light:#fdf0e2;
+  --purple:#7c3aed;--purple-light:#f3e8ff;
+  --red:#dc3545;
+  --text:#1a1a2e;--text-light:#6b7280;--text-muted:#9ca3af;
+  --bg:#f8f9fc;--white:#ffffff;--border:#e5e7eb;
+  --shadow:0 2px 16px rgba(0,0,0,0.06);
+  --shadow-lg:0 8px 32px rgba(0,0,0,0.1);
+  --radius:12px;--radius-lg:20px;
+}
+
+/* ===== UTILITY ===== */
+.container{max-width:1100px;margin:0 auto;padding:0 32px}
+.section{padding:80px 0}
+.section-alt{background:#ffffff}
+.section-dark{background:var(--text);color:#ffffff}
+.text-center{text-align:center}
+.text-primary{color:var(--primary)}
+.text-accent{color:var(--accent)}
+.text-orange{color:var(--orange)}
+.text-purple{color:var(--purple)}
+.text-light{color:var(--text-light)}
+.mt-8{margin-top:8px}.mt-16{margin-top:16px}.mt-24{margin-top:24px}.mt-32{margin-top:32px}.mt-48{margin-top:48px}.mt-64{margin-top:64px}
+.mb-8{margin-bottom:8px}.mb-16{margin-bottom:16px}.mb-24{margin-bottom:24px}.mb-32{margin-bottom:32px}
+
+/* ===== TYPOGRAPHY ===== */
+h1{font-size:2.8rem;font-weight:800;line-height:1.25;letter-spacing:-0.02em}
+h2{font-size:2rem;font-weight:700;line-height:1.3;letter-spacing:-0.01em}
+h3{font-size:1.35rem;font-weight:700;line-height:1.4}
+h4{font-size:1.1rem;font-weight:700}
+p{font-size:1rem;line-height:1.8}
+.lead{font-size:1.15rem;color:var(--text-light);line-height:1.8}
+.small{font-size:0.85rem}
+.overline{font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--primary)}
+.section-title{text-align:center;margin-bottom:48px}
+.section-title .overline{display:block;margin-bottom:8px}
+.section-title h2{margin-bottom:12px}
+.section-title p{max-width:640px;margin:0 auto;color:var(--text-light)}
+
+/* ===== HEADER NAV ===== */
+.proposal-nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);transition:box-shadow 0.3s}
+.proposal-nav.scrolled{box-shadow:var(--shadow)}
+.proposal-nav .container{display:flex;align-items:center;justify-content:space-between;height:56px}
+.nav-logo{font-weight:800;font-size:1.1rem;color:var(--primary);display:flex;align-items:center;gap:8px}
+.nav-logo .logo-icon{width:28px;height:28px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:800}
+.nav-links{display:flex;gap:4px}
+.nav-links a{padding:6px 14px;font-size:0.8rem;font-weight:600;color:var(--text-light);text-decoration:none;border-radius:20px;transition:all 0.2s}
+.nav-links a:hover,.nav-links a.active{color:var(--primary);background:var(--primary-light)}
+@media(max-width:768px){
+  .nav-links{display:none}
+}
+
+/* ===== COVER SECTION ===== */
+.cover{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#0d6e3f 0%,#1a73e8 50%,#7c3aed 100%)}
+.cover::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.cover-content{position:relative;z-index:1;text-align:center;color:#fff;padding:32px}
+.cover-badge{display:inline-block;padding:6px 20px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:100px;font-size:0.8rem;font-weight:600;margin-bottom:24px;backdrop-filter:blur(4px)}
+.cover h1{font-size:3.2rem;margin-bottom:16px;text-shadow:0 2px 16px rgba(0,0,0,0.2)}
+.cover .lead{color:rgba(255,255,255,0.85);font-size:1.25rem;max-width:700px;margin:0 auto 40px}
+.cover-stats{display:flex;justify-content:center;gap:48px;flex-wrap:wrap}
+.cover-stat{text-align:center}
+.cover-stat .num{font-size:2.5rem;font-weight:800;display:block;line-height:1.2}
+.cover-stat .label{font-size:0.8rem;opacity:0.8}
+.cover-date{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,0.6);font-size:0.8rem}
+.scroll-hint{position:absolute;bottom:64px;left:50%;transform:translateX(-50%);animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+.scroll-hint svg{width:24px;height:24px;stroke:rgba(255,255,255,0.5);stroke-width:2;fill:none}
+
+@media(max-width:768px){
+  .cover h1{font-size:2rem}
+  .cover .lead{font-size:1rem}
+  .cover-stats{gap:24px}
+  .cover-stat .num{font-size:1.8rem}
+}
+
+/* ===== CARDS ===== */
+.card{background:var(--white);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);border:1px solid var(--border);transition:transform 0.2s,box-shadow 0.2s}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.card-grid{display:grid;gap:24px}
+.card-grid-2{grid-template-columns:repeat(2,1fr)}
+.card-grid-3{grid-template-columns:repeat(3,1fr)}
+.card-grid-4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.card-grid-3,.card-grid-4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.card-grid-2,.card-grid-3,.card-grid-4{grid-template-columns:1fr}}
+
+.card-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:16px;flex-shrink:0}
+.card-icon.green{background:var(--primary-light);color:var(--primary)}
+.card-icon.blue{background:var(--accent-light);color:var(--accent)}
+.card-icon.orange{background:var(--orange-light);color:var(--orange)}
+.card-icon.purple{background:var(--purple-light);color:var(--purple)}
+
+/* ===== BADGE ===== */
+.badge{display:inline-block;padding:3px 10px;font-size:0.72rem;font-weight:700;border-radius:100px;line-height:1.5}
+.badge-green{background:var(--primary-light);color:var(--primary)}
+.badge-blue{background:var(--accent-light);color:var(--accent)}
+.badge-orange{background:var(--orange-light);color:var(--orange)}
+.badge-purple{background:var(--purple-light);color:var(--purple)}
+.badge-red{background:#fee;color:var(--red)}
+.badge-new{background:#ffe600;color:#1a1a2e}
+
+/* ===== TABLE ===== */
+.proposal-table{width:100%;border-collapse:separate;border-spacing:0;background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border)}
+.proposal-table th{background:#f1f5f9;font-size:0.8rem;font-weight:700;padding:12px 16px;text-align:left;color:var(--text-light);border-bottom:2px solid var(--border)}
+.proposal-table td{padding:12px 16px;font-size:0.88rem;border-bottom:1px solid var(--border);vertical-align:top}
+.proposal-table tr:last-child td{border-bottom:none}
+.proposal-table tr:hover td{background:#f8fafc}
+
+/* ===== FLOW DIAGRAM ===== */
+.flow-diagram{display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap;padding:24px 0}
+.flow-step{text-align:center;padding:20px 24px;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border);min-width:160px;position:relative}
+.flow-step .step-icon{font-size:1.6rem;margin-bottom:8px}
+.flow-step .step-label{font-weight:700;font-size:0.9rem}
+.flow-step .step-desc{font-size:0.75rem;color:var(--text-light);margin-top:4px}
+.flow-arrow{font-size:1.4rem;color:var(--primary);padding:0 8px;font-weight:700;flex-shrink:0}
+@media(max-width:768px){
+  .flow-diagram{flex-direction:column;gap:0}
+  .flow-arrow{transform:rotate(90deg);padding:4px 0}
+}
+
+/* ===== ARCHITECTURE DIAGRAM ===== */
+.arch-diagram{background:var(--white);border-radius:var(--radius-lg);padding:40px;box-shadow:var(--shadow-lg);border:1px solid var(--border);overflow-x:auto}
+.arch-center{display:flex;flex-direction:column;align-items:center;gap:24px}
+.arch-row{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap}
+.arch-box{padding:16px 24px;border-radius:var(--radius);font-weight:700;font-size:0.9rem;text-align:center;min-width:140px;border:2px solid}
+.arch-box.platform{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;border:none;padding:24px 40px;font-size:1.1rem;border-radius:var(--radius-lg);box-shadow:0 4px 20px rgba(13,110,63,0.3)}
+.arch-box.student{background:#e8f5ee;border-color:var(--primary);color:var(--primary)}
+.arch-box.company{background:var(--accent-light);border-color:var(--accent);color:var(--accent)}
+.arch-box.school{background:var(--orange-light);border-color:var(--orange);color:var(--orange)}
+.arch-box.university{background:var(--purple-light);border-color:var(--purple);color:var(--purple)}
+.arch-box.highschool{background:#fef3c7;border-color:#d97706;color:#d97706}
+.arch-connector{font-size:0.8rem;color:var(--text-light);text-align:center}
+
+/* ===== HIERARCHY ===== */
+.hierarchy-tree{background:var(--white);border-radius:var(--radius-lg);padding:32px;box-shadow:var(--shadow);border:1px solid var(--border);font-family:'SF Mono','Fira Code',monospace;font-size:0.78rem;line-height:1.9;overflow-x:auto;white-space:pre;color:var(--text)}
+.hierarchy-tree .hl-page{color:var(--primary);font-weight:700}
+.hierarchy-tree .hl-new{color:var(--red);font-weight:700}
+.hierarchy-tree .hl-tab{color:var(--accent)}
+.hierarchy-tree .hl-section{color:var(--text-light)}
+
+/* ===== COMPARISON TABLE ===== */
+.comparison-header{background:linear-gradient(135deg,var(--primary),var(--primary-dark))!important}
+.comparison-header th{color:#fff!important;border-bottom:none!important}
+.check{color:var(--primary);font-weight:700;font-size:1.1rem}
+.cross{color:#ccc;font-size:1.1rem}
+.highlight-row td{background:var(--primary-light)!important;font-weight:600}
+
+/* ===== PRICING ===== */
+.pricing-card{text-align:center;padding:32px 24px;position:relative;overflow:hidden}
+.pricing-card.featured{border:2px solid var(--primary);box-shadow:0 8px 32px rgba(13,110,63,0.15)}
+.pricing-card.featured::before{content:'RECOMMENDED';position:absolute;top:16px;right:-28px;background:var(--primary);color:#fff;font-size:0.6rem;font-weight:700;padding:3px 32px;transform:rotate(45deg);letter-spacing:0.05em}
+.pricing-card .plan-name{font-size:0.85rem;font-weight:700;color:var(--text-light);margin-bottom:4px}
+.pricing-card .plan-price{font-size:2.4rem;font-weight:800;color:var(--text)}
+.pricing-card .plan-price span{font-size:0.9rem;font-weight:500;color:var(--text-light)}
+.pricing-card .plan-features{list-style:none;margin-top:20px;text-align:left;font-size:0.85rem}
+.pricing-card .plan-features li{padding:8px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.pricing-card .plan-features li::before{content:'';display:inline-block;width:16px;height:16px;background:var(--primary-light);border-radius:50%;flex-shrink:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%230d6e3f' stroke-width='3'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:10px}
+
+/* ===== TIMELINE ===== */
+.timeline{position:relative;padding-left:32px}
+.timeline::before{content:'';position:absolute;left:10px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--primary),var(--accent),var(--purple))}
+.timeline-item{position:relative;margin-bottom:32px}
+.timeline-item::before{content:'';position:absolute;left:-26px;top:4px;width:14px;height:14px;border-radius:50%;border:3px solid var(--primary);background:var(--white)}
+.timeline-item.p1::before{border-color:var(--accent)}
+.timeline-item.p2::before{border-color:var(--orange)}
+.timeline-item.p3::before{border-color:var(--purple)}
+.timeline-item .phase-label{font-size:0.72rem;font-weight:700;padding:2px 10px;border-radius:100px;display:inline-block;margin-bottom:6px}
+.timeline-item .phase-label.p0{background:var(--primary-light);color:var(--primary)}
+.timeline-item .phase-label.p1{background:var(--accent-light);color:var(--accent)}
+.timeline-item .phase-label.p2{background:var(--orange-light);color:var(--orange)}
+.timeline-item .phase-label.p3{background:var(--purple-light);color:var(--purple)}
+
+/* ===== UNIQUE FEATURES ===== */
+.feature-row{display:flex;align-items:center;gap:40px;padding:48px 0;border-bottom:1px solid var(--border)}
+.feature-row:last-child{border-bottom:none}
+.feature-row:nth-child(even){flex-direction:row-reverse}
+.feature-visual{flex:0 0 340px;height:220px;border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.feature-visual .visual-label{font-size:0.9rem;font-weight:700;color:#fff;text-align:center;z-index:1;padding:0 20px}
+.feature-text{flex:1}
+.feature-text .feature-num{font-size:3rem;font-weight:800;color:var(--border);line-height:1;margin-bottom:8px}
+@media(max-width:768px){
+  .feature-row,.feature-row:nth-child(even){flex-direction:column;gap:20px}
+  .feature-visual{flex:none;width:100%;height:160px}
+}
+
+/* ===== KPI ===== */
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.kpi-card{background:var(--white);border-radius:var(--radius);padding:24px;text-align:center;box-shadow:var(--shadow);border:1px solid var(--border)}
+.kpi-card .kpi-value{font-size:2rem;font-weight:800;color:var(--primary)}
+.kpi-card .kpi-label{font-size:0.8rem;color:var(--text-light);margin-top:4px}
+@media(max-width:600px){.kpi-grid{grid-template-columns:1fr}}
+
+/* ===== CTA ===== */
+.cta-section{background:linear-gradient(135deg,var(--primary) 0%,var(--accent) 100%);padding:80px 0;text-align:center;color:#fff}
+.cta-section h2{color:#fff;margin-bottom:16px}
+.cta-section p{color:rgba(255,255,255,0.85);margin-bottom:32px}
+.btn{display:inline-block;padding:14px 36px;border-radius:100px;font-size:0.95rem;font-weight:700;text-decoration:none;transition:all 0.2s;cursor:pointer;border:none}
+.btn-white{background:#fff;color:var(--primary);box-shadow:0 4px 16px rgba(0,0,0,0.15)}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,0,0,0.2)}
+.btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,0.5)}
+.btn-outline:hover{background:rgba(255,255,255,0.1)}
+
+/* ===== FOOTER ===== */
+.proposal-footer{background:var(--text);color:rgba(255,255,255,0.6);padding:40px 0;text-align:center;font-size:0.8rem}
+.proposal-footer strong{color:#fff}
+
+/* ===== NUMBER COUNTER ANIMATION ===== */
+.count-up{opacity:0;transform:translateY(20px);transition:opacity 0.6s,transform 0.6s}
+.count-up.visible{opacity:1;transform:translateY(0)}
+
+/* ===== FADE IN ===== */
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+.fade-in-delay-1{transition-delay:0.1s}
+.fade-in-delay-2{transition-delay:0.2s}
+.fade-in-delay-3{transition-delay:0.3s}
+
+/* ===== REFORM BANNER ===== */
+.reform-banner{background:linear-gradient(135deg,#fbbf24,#f59e0b);border-radius:var(--radius);padding:24px 28px;color:#78350f}
+.reform-banner h4{font-size:1rem;margin-bottom:12px}
+.reform-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.reform-tag{background:rgba(255,255,255,0.6);padding:4px 12px;border-radius:100px;font-size:0.75rem;font-weight:600;color:#78350f}
+
+/* ===== SITEMAP VISUAL ===== */
+.sitemap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sitemap-item{background:var(--white);border-radius:var(--radius);padding:16px;border:1px solid var(--border);box-shadow:var(--shadow);text-align:center;transition:transform 0.2s}
+.sitemap-item:hover{transform:translateY(-2px)}
+.sitemap-item .page-name{font-weight:700;font-size:0.9rem;margin-bottom:4px}
+.sitemap-item .page-id{font-size:0.7rem;color:var(--text-muted);font-family:monospace}
+.sitemap-item .page-user{font-size:0.72rem;color:var(--text-light);margin-top:4px}
+.sitemap-item.new-page{border-color:var(--primary);background:var(--primary-light)}
+.sitemap-sub{grid-column:span 2;background:#f1f5f9;border-radius:var(--radius);padding:16px;border:1px dashed var(--border)}
+.sitemap-sub .page-name{font-size:0.82rem}
+@media(max-width:768px){.sitemap-grid{grid-template-columns:repeat(2,1fr)}.sitemap-sub{grid-column:span 1}}
+
+/* ===== REVENUE CHART ===== */
+.revenue-bar{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.revenue-bar .bar-label{flex:0 0 100px;font-size:0.85rem;font-weight:600;text-align:right}
+.revenue-bar .bar-track{flex:1;height:32px;background:#f1f5f9;border-radius:8px;overflow:hidden;position:relative}
+.revenue-bar .bar-fill{height:100%;border-radius:8px;display:flex;align-items:center;justify-content:flex-end;padding-right:12px;font-size:0.75rem;font-weight:700;color:#fff;transition:width 1s ease}
+.bar-green{background:linear-gradient(90deg,var(--primary),#10b981)}
+.bar-blue{background:linear-gradient(90deg,var(--accent),#60a5fa)}
+.bar-orange{background:linear-gradient(90deg,var(--orange),#fbbf24)}
+
+/* ===== PRINT ===== */
+@media print{
+  .proposal-nav,.scroll-hint{display:none}
+  .cover{min-height:auto;padding:80px 0}
+  .section{padding:40px 0}
+  .card{box-shadow:none;border:1px solid #ddd}
+  .fade-in{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav class="proposal-nav" id="nav">
+  <div class="container">
+    <div class="nav-logo">
+      <div class="logo-icon">T</div>
+      UstNext
+    </div>
+    <div class="nav-links">
+      <a href="#overview">概要</a>
+      <a href="#why">なぜ専門学校</a>
+      <a href="#architecture">5者構造</a>
+      <a href="#features">独自機能</a>
+      <a href="#sitemap">全体構成</a>
+      <a href="#strengths">強み</a>
+      <a href="#revenue">収益</a>
+      <a href="#roadmap">ロードマップ</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== COVER ===== -->
+<section class="cover" id="top">
+  <div class="cover-content">
+    <div class="cover-badge">SERVICE PROPOSAL 2026</div>
+    <h1>UstNext</h1>
+    <p class="lead">専門学校と企業をつなぐ、閉鎖型就職支援プラットフォーム<br>入口（入学検討）から出口（就職・編入）まで一気通貫</p>
+    <div class="cover-stats">
+      <div class="cover-stat"><span class="num" data-count="3000">0</span><span class="label">対象専門学校</span></div>
+      <div class="cover-stat"><span class="num" data-count="60">0</span><span class="label">万人の学生</span></div>
+      <div class="cover-stat"><span class="num" data-count="576">0</span><span class="label">編入受入大学</span></div>
+      <div class="cover-stat"><span class="num" data-count="0">0</span><span class="label">競合サービス</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div>
+  <div class="cover-date">2026.03 USTORY Inc.</div>
+</section>
+
+<!-- ===== SECTION 1: OVERVIEW ===== -->
+<section class="section section-alt" id="overview">
+  <div class="container">
+    <div class="section-title fade-in">
+      <span class="overline">Overview</span>
+      <h2>サービス全体像</h2>
+      <p>専門学校の「学科＝職種」という構造を活かし、学校・企業・学生の3者をクローズドな空間でつなぐ就職支援PF</p>
+    </div>
+
+    <div class="card fade-in" style="padding:32px;background:linear-gradient(135deg,var(--primary-light),var(--accent-light));border:none">
+      <p style="font-size:1.1rem;font-weight:600;color:var(--text);text-align:center;line-height:2">
+        就職だけでなく、<strong class="text-primary">第二新卒の転職支援</strong>・<strong class="text-accent">大学編入支援</strong>・<strong class="text-orange">学校紹介（入学者募集）</strong>まで一気通貫でカバーし、<br>
+        <span style="font-size:1.3rem;font-weight:800">入口（入学検討）&rarr; 在学（就活）&rarr; 出口（就職・編入）&rarr; 卒業後（第二新卒）</span><br>
+        の全ライフサイクルを実現。ユーザーライフサイクル：在学2年＋卒業後3年＝<strong>合計5年</strong>
+      </p>
+    </div>
+
+    <!-- Flow Diagram -->
+    <div class="flow-diagram mt-48 fade-in">
+      <div class="flow-step" style="border-left:4px solid var(--orange)">
+        <div class="step-icon" style="color:var(--orange)">&#9670;</div>
+        <div class="step-label">入口</div>
+        <div class="step-desc">学校紹介ページ<br>高校生・教員が閲覧</div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-step" style="border-left:4px solid var(--primary)">
+        <div class="step-icon" style="color:var(--primary)">&#9670;</div>
+        <div class="step-label">在学中</div>
+        <div class="step-desc">就活機能一式<br>求人・チャット・履歴書</div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-step" style="border-left:4px solid var(--accent)">
+        <div class="step-icon" style="color:var(--accent)">&#9670;</div>
+        <div class="step-label">出口</div>
+        <div class="step-desc">就職 or 大学編入<br>新卒・編入コーナー</div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-step" style="border-left:4px solid var(--purple)">
+        <div class="step-icon" style="color:var(--purple)">&#9670;</div>
+        <div class="step-label">卒業後</div>
+        <div class="step-desc">第二新卒コーナー<br>卒業後3年間継続</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 2: WHY ===== -->
+<section class="section" id="why">
+  <div class="container">
+    <div class="section-title fade-in">
+      <span class="overline">Why Vocational School</span>
+      <h2>なぜ専門学校特化なのか</h2>
+      <p>専門学校は就職支援PFにとって理想的な構造を持っている</p>
+    </div>
+
+    <div class="card-grid card-grid-3">
+      <div class="card fade-in fade-in-delay-1">
+        <div class="card-icon green">96%</div>
+        <h4>就職率96%</h4>
+        <p class="small text-light mt-8">ほぼ全員が就活する。全学生がユーザーになり、母数の取りこぼしがない。</p>
+      </div>
+      <div class="card fade-in fade-in-delay-2">
+        <div class="card-icon blue">=</div>
+        <h4>学科＝職種</h4>
+        <p class="small text-light mt-8">学科がそのまま希望職種に直結。企業は「この学科の学生が欲しい」と明確に指定できる。</p>
+      </div>
+      <div class="card fade-in fade-in-delay-3">
+        <div class="card-icon orange">0</div>
+        <h4>競合不在の空白市場</h4>
+        <p class="small text-light mt-8">専門学校特化PFは実質存在しない。先行者優位を取れる完全ブルーオーシャン。</p>
+      </div>
+    </div>
+
+    <table class="proposal-table mt-48 fade-in">
+      <thead>
+        <tr class="comparison-header">
+          <th style="width:20%">既存サービス</th>
+          <th style="width:25%">対象</th>
+          <th style="width:15%">専門学校特化</th>
+          <th>課題</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>マイナビ / リクナビ</strong></td>
+          <td>大学生中心</td>
+          <td class="cross">&#10005;</td>
+          <td>専門学校は片手間。学科ベースのマッチング不可</td>
+        </tr>
+        <tr>
+          <td><strong>Wantedly</strong></td>
+          <td>IT・ベンチャー志向</td>
+          <td class="cross">&#10005;</td>
+          <td>専門学校生は対象外。給与非公開</td>
+        </tr>
+        <tr>
+          <td><strong>Careermap</strong></td>
+          <td>学校SaaS</td>
+          <td style="color:var(--orange);font-weight:700">&#9651;</td>
+          <td>学校向けツール。企業/学生向けPFではない</td>
+        </tr>
+        <tr class="highlight-row">
+          <td><strong>UstNext</strong></td>
+          <td><strong>専門学校生 完全特化</strong></td>
+          <td class="check">&#10003;</td>
+          <td><strong>学科＝職種、就職課、指定求人に100%最適化</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===== SECTION 3: ARCHITECTURE ===== -->
+<section class="section section-alt" id="architecture">
+  <div class="container">
+    <div class="section-title fade-in">
+      <span class="overline">Architecture</span>
+      <h2>5者の関係構造</h2>
+      <p>5つのユーザー種別が、UstNextを中心に有機的に接続される</p>
+    </div>
+
+    <div class="arch-diagram fade-in">
+      <div class="arch-center">
+        <!-- Top row: High school -->
+        <div class="arch-row">
+          <div class="arch-box highschool">
+            高校生 / 教員<br><span style="font-size:0.7rem;font-weight:400">入学検討者（無料）</span>
+          </div>
+        </div>
+        <div class="arch-connector">&#8595; 学校紹介ページで情報収集</div>
+        <!-- Center: Platform + School -->
+        <div class="arch-row">
+          <div class="arch-box company">
+            企業<br><span style="font-size:0.7rem;font-weight:400">メイン課金元</span>
+          </div>
+          <div>
+            <div class="arch-connector" style="margin-bottom:8px">求人 &rarr;</div>
+            <div class="arch-connector">&larr; 通知</div>
+          </div>
+          <div class="arch-box platform">
+            UstNext<br><span style="font-size:0.75rem;font-weight:400">プラットフォーム</span>
+          </div>
+          <div>
+            <div class="arch-connector" style="margin-bottom:8px">&rarr; ID発行</div>
+            <div class="arch-connector">本の登録 &larr;</div>
+          </div>
+          <div class="arch-box student">
+            学生<br><span style="font-size:0.7rem;font-weight:400">無料</span>
+          </div>
+        </div>
+        <!-- Bottom row -->
+        <div class="arch-row" style="gap:48px">
+          <div>
+            <div class="arch-connector">広告出稿 &#8593;</div>
+            <div class="arch-box university mt-8">
+              大学<br><span style="font-size:0.7rem;font-weight:400">第2の課金元</span>
+            </div>
+          </div>
+          <div>
+            <div class="arch-connector">学生管理 &#8593;</div>
+            <div class="arch-box school mt-8">
+              専門学校（就職課）<br><span style="font-size:0.7rem;font-weight:400">将来課金（初期無料）</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Revenue Sources -->
+    <div class="card-grid card-grid-3 mt-48">
+      <div class="card fade-in fade-in-delay-1" style="border-top:4px solid var(--accent)">
+        <div class="badge badge-blue mb-8">Revenue Source 1</div>
+        <h4>企業</h4>
+        <p class="small text-light mt-8">求人掲載・スカウト・ストーリー・指定求人</p>
+        <p class="mt-8" style="font-size:1.3rem;font-weight:800;color:var(--accent)">月額3万〜10万円</p>
+      </div>
+      <div class="card fade-in fade-in-delay-2" style="border-top:4px solid var(--purple)">
+        <div class="badge badge-purple mb-8">Revenue Source 2</div>
+        <h4>大学</h4>
+        <p class="small text-light mt-8">編入PR・バナー広告・スカウト・説明会管理</p>
+        <p class="mt-8" style="font-size:1.3rem;font-weight:800;color:var(--purple)">月額1万〜5万円</p>
+      </div>
+      <div class="card fade-in fade-in-delay-3" style="border-top:4px solid var(--orange)">
+        <div class="badge badge-orange mb-8">Revenue Source 3</div>
+        <h4>専門学校</h4>
+        <p class="small text-light mt-8">学校紹介ページ・プレミアム管理機能</p>
+        <p class="mt-8" style="font-size:1.3rem;font-weight:800;color:var(--orange)">将来課金（初期無料）</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 4: UNIQUE FEATURES ===== -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-title fade-in">
+      <span class="overline">Unique Features</span>
+      <h2>独自機能 &mdash; 競合にない8つの新しさ</h2>
+      <p>既存の就職PFには存在しない、UstNextだけの機能</p>
+    </div>
+
+    <!-- Feature 1 -->
+    <div class="feature-row fade-in">
+      <div class="feature-visual" style="background:linear-gradient(135deg,#ec4899,#8b5cf6)">
+        <div class="visual-label">学生 &rarr; 企業<br><span style="font-size:1.8rem;font-weight:800">逆オファー</span></div>
+      </div>
+      <div class="feature-text">
+        <div class="feature-num">01</div>
+        <h3>逆オファー型投稿</h3>
+        <p class="text-light mt-8">学生が理想の仕事像を投稿し、企業がリアクション。既存PFは全て「企業&rarr;学生」の一方通行だが、UstNextは<strong>学生&rarr;企業の逆方向</strong>を実現。</p>
+        <div class="badge badge-new mt-16">業界初</div>
+      </div>
+    </div>
+
+    <!-- Feature 2 -->
+    <div class="feature-row fade-in">
+      <div class="feature-visual" style="background:linear-gradient(135deg,var(--primary),#10b981)">
+        <div class="visual-label">企業 &#8596; 学生<br><span style="font-size:1.6rem;font-weight:800">就職課監視チャット</span></div>
+      </div>
+      <div class="feature-text">
+        <div class="feature-num">02</div>
+        <h3>就職課監視チャット</h3>
+        <p class="text-light mt-8">企業と学生の直接チャットを実現しつつ、全会話を就職課が閲覧・介入可能。専門学校の「就職課仲介文化」をデジタル化。</p>
+        <div class="badge badge-green mt-16">専門学校特化</div>
+      </div>
+    </div>
+
+    <!-- Feature 3 -->
+    <div class="feature-row fade-in">
+      <div class="feature-visual" style="background:linear-gradient(135deg,var(--accent),#0ea5e9)">
+        <div class="visual-label">学科 = 職種<br><span style="font-size:1.6rem;font-weight:800">ダイレクトマッチ</span></div>
+      </div>
+      <div class="feature-text">
+        <div class="feature-num">03</div>
+        <h3>学科＝職種マッチング</h3>
+        <p class="text-light mt-8">汎用PFは「業界」「職種」で検索するが、UstNextは<strong>「学科」が検索軸</strong>。IT学科→ITエンジニア求人、調理学科→飲食求人のように、学科がそのまま職種に直結。</p>
+      </div>
+    </div>
+
+    <!-- Feature 4 -->
+    <div class="feature-row fade-in">
+      <div class="feature-visual" style="background:linear-gradient(135deg,#7c3aed,#6366f1)">
+        <div class="visual-label">大学 &rarr; 専門学校生<br><span style="font-size:1.6rem;font-weight:800">編入PR</span></div>
+      </div>
+      <div class="feature-text">
+        <div class="feature-num">04</div>
+        <h3>大学編入コーナー + 大学PR管理</h3>
+        <p class="text-light mt-8">大学が専門学校生に直接PRできるチャネル。大学&rarr;専門学校生の広告チャネルは既存市場に存在しない<strong>完全空白市場</strong>。編入受入大学576校が全て営業対象。</p>
+        <div class="badge badge-purple mt-16">空白市場</div>
+      </div>
+    </div>
+
+    <!-- Feature 5 -->
+    <div class="feature-row fade-in">
+      <div class="feature-visual" style="background:linear-gradient(135deg,#0d6e3f,#059669)">
+        <div class="visual-label"><span style="font-size:1.6rem;font-weight:800">履歴書ビルダー</span><br>x 3段階公開</div>
+      </div>
+      <div class="feature-text">
+        <div class="feature-num">05</div>
+        <h3>履歴書ビルダー x 3段階公開</h3>
+        <p class="text-light mt-8">JIS規格準拠の履歴書をWeb上で作成。作った履歴書がそのまま企業マッチング対象になる。全体公開/学校内公開/非公開の3段階で制御。</p>
+      </div>
+    </div>
+
+    <!-- Feature 6 -->
+    <div class="feature-row fade-in">
+      <div class="feature-visual" style="background:linear-gradient(135deg,var(--orange),#f59e0b)">
+        <div class="visual-label">卒業後3年間<br><span style="font-size:1.6rem;font-weight:800">LTV延長</span></div>
+      </div>
+      <div class="feature-text">
+        <div class="feature-num">06</div>
+        <h3>第二新卒 x LTV延長</h3>
+        <p class="text-light mt-8">既存新卒PFは卒業＝サービス終了。UstNextは卒業後も第二新卒モードで<strong>3年間継続利用</strong>。在学2年＋卒業後3年＝合計5年のLTV。</p>
+        <div class="badge badge-orange mt-16">業界初</div>
+      </div>
+    </div>
+
+    <!-- Feature 7 -->
+    <div class="feature-row fade-in">
+      <div class="feature-visual" style="background:linear-gradient(135deg,#d97706,#ea580c)">
+        <div class="visual-label">入口 &rarr; 出口<br><span style="font-size:1.6rem;font-weight:800">学校紹介ページ</span></div>
+      </div>
+      <div class="feature-text">
+        <div class="feature-num">07</div>
+        <h3>学校紹介ページ <span class="badge badge-new">NEW</span></h3>
+        <p class="text-light mt-8">加盟校が高校生・教員・企業にPRできるショーケース。入口（入学）から出口（就職）まで一気通貫でカバーし、専門学校のインフラとなる。</p>
+      </div>
+    </div>
+
+    <!-- Feature 8 -->
+    <div class="feature-row fade-in">
+      <div class="feature-visual" style="background:linear-gradient(135deg,#7c3aed,#2563eb)">
+        <div class="visual-label">本 &rarr; 人<br><span style="font-size:1.6rem;font-weight:800">図書庫 逆検索</span></div>
+      </div>
+      <div class="feature-text">
+        <div class="feature-num">08</div>
+        <h3>図書庫（本から人への逆検索） <span class="badge badge-new">NEW</span></h3>
+        <p class="text-light mt-8">読書情報を公開すると図書庫に反映。本から人を逆検索し、共通の関心事で人をつなげる。就活PFに読書コミュニティを統合した例は他にない。</p>
+        <div class="badge badge-purple mt-16">業界初</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 5: 2026 REFORM ===== -->
+<section class="section section-alt" id="reform">
+  <div class="container">
+    <div class="section-title fade-in">
+      <span class="overline">Timing</span>
+      <h2>2026年制度改正 &mdash; 最高のタイミング</h2>
+      <p>2026年4月の学校教育法改正は、UstNextの追い風となる</p>
+    </div>
+
+    <div class="reform-banner fade-in">
+      <h4>2026年4月 学校教育法改正 施行</h4>
+      <p style="font-size:0.88rem">専門学校の社会的評価が大幅に向上。大学編入がさらにスムーズになり、PFの価値が飛躍的に高まる。</p>
+      <div class="reform-tags">
+        <span class="reform-tag">単位制への移行</span>
+        <span class="reform-tag">「生徒」&rarr;「学生」呼称変更</span>
+        <span class="reform-tag">専門士の法的格上げ</span>
+        <span class="reform-tag">大学編入の拡大</span>
+        <span class="reform-tag">専攻科設置の拡大</span>
+      </div>
+    </div>
+
+    <div class="card-grid card-grid-2 mt-32">
+      <div class="card fade-in">
+        <h4 class="text-accent">大学編入コーナーの需要爆発</h4>
+        <p class="small text-light mt-8">大学編入がスムーズになることで、編入を考える専門学校生が急増。<strong>編入受入大学576校</strong>が全て広告出稿の営業対象に。</p>
+      </div>
+      <div class="card fade-in">
+        <h4 class="text-primary">PFユーザーの価値向上</h4>
+        <p class="small text-light mt-8">専門学校の社会的評価が法的に裏付けられることで、専門学校生を採用する企業側の認識も変化。PF全体の価値が向上する。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 6: SITEMAP ===== -->
+<section class="section" id="sitemap">
+  <div class="container">
+    <div class="section-title fade-in">
+      <span class="overline">Site Structure</span>
+      <h2>サイト全体構成</h2>
+      <p>メイン8ページ + サブ4ページ = 全12ページ構成</p>
+    </div>
+
+    <!-- Main Pages -->
+    <h3 class="fade-in mb-16">メインナビゲーション（8タブ）</h3>
+    <div class="sitemap-grid fade-in">
+      <div class="sitemap-item">
+        <div class="page-name">TOP</div>
+        <div class="page-id">page-landing</div>
+        <div class="page-user">全ユーザー</div>
+      </div>
+      <div class="sitemap-item">
+        <div class="page-name">学生画面</div>
+        <div class="page-id">page-student</div>
+        <div class="page-user">学生（5タブ構成）</div>
+      </div>
+      <div class="sitemap-item">
+        <div class="page-name">企業画面</div>
+        <div class="page-id">page-company</div>
+        <div class="page-user">企業担当者（5タブ構成）</div>
+      </div>
+      <div class="sitemap-item">
+        <div class="page-name">就職課画面</div>
+        <div class="page-id">page-school</div>
+        <div class="page-user">就職課スタッフ</div>
+      </div>
+      <div class="sitemap-item">
+        <div class="page-name">コーナー</div>
+        <div class="page-id">page-corners</div>
+        <div class="page-user">全ユーザー（4タブ構成）</div>
+      </div>
+      <div class="sitemap-item">
+        <div class="page-name">大学画面</div>
+        <div class="page-id">page-university</div>
+        <div class="page-user">大学担当者（5タブ構成）</div>
+      </div>
+      <div class="sitemap-item new-page">
+        <div class="page-name">学校紹介 <span class="badge badge-new" style="font-size:0.6rem">NEW</span></div>
+        <div class="page-id">page-showcase</div>
+        <div class="page-user">高校生 / 教員 / 企業</div>
+      </div>
+      <div class="sitemap-item new-page">
+        <div class="page-name">図書庫 <span class="badge badge-new" style="font-size:0.6rem">NEW</span></div>
+        <div class="page-id">page-library</div>
+        <div class="page-user">全ユーザー</div>
+      </div>
+    </div>
+
+    <!-- Sub Pages -->
+    <h3 class="fade-in mb-16 mt-48">サブページ（4ページ）</h3>
+    <div class="sitemap-grid fade-in">
+      <div class="sitemap-sub">
+        <div class="page-name">プロフィール編集</div>
+        <div class="page-id">page-student-profile</div>
+        <div class="page-user">学生画面から遷移</div>
+      </div>
+      <div class="sitemap-sub">
+        <div class="page-name">履歴書ビルダー</div>
+        <div class="page-id">page-resume-builder</div>
+        <div class="page-user">プロフィールから遷移</div>
+      </div>
+      <div class="sitemap-sub">
+        <div class="page-name">求人詳細</div>
+        <div class="page-id">page-company-detail</div>
+        <div class="page-user">学生画面から遷移</div>
+      </div>
+      <div class="sitemap-sub new-page" style="background:var(--primary-light)">
+        <div class="page-name">学校詳細 <span class="badge badge-new" style="font-size:0.6rem">NEW</span></div>
+        <div class="page-id">page-school-detail</div>
+        <div class="page-user">学校紹介から遷移（5タブ構成）</div>
+      </div>
+    </div>
+
+    <!-- Detail: Tabs per page -->
+    <h3 class="fade-in mb-16 mt-48">各画面のタブ・セクション詳細</h3>
+    <table class="proposal-table fade-in">
+      <thead>
+        <tr>
+          <th>画面</th>
+          <th>タブ / セクション構成</th>
+          <th>主要機能</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>学生ダッシュボード</strong></td>
+          <td>学科向け求人 / 全学科共通 / 気になる / チャット / 書類管理</td>
+          <td>求人閲覧・チャット・書類管理・読書登録</td>
+        </tr>
+        <tr>
+          <td><strong>学生プロフィール</strong></td>
+          <td>スキルPR / 資格 / 制作物 / 書類管理 / 読書・図書</td>
+          <td>LinkedIn型プロフィール・本の登録</td>
+        </tr>
+        <tr>
+          <td><strong>履歴書ビルダー</strong></td>
+          <td>テンプレート選択 / フォーム入力 / プレビュー</td>
+          <td>JIS規格準拠・3段階公開設定</td>
+        </tr>
+        <tr>
+          <td><strong>企業ページ</strong></td>
+          <td>企業ページ(About) / 求人管理 / ストーリー / 学校アプローチ / チャット</td>
+          <td>Wantedly型 What/Why/How・給与明記</td>
+        </tr>
+        <tr>
+          <td><strong>求人詳細</strong></td>
+          <td>求人情報 / 給与・待遇 / 社員紹介 / 採用担当の本棚</td>
+          <td>給与明記・先輩紹介・図書庫連携</td>
+        </tr>
+        <tr>
+          <td><strong>就職課画面</strong></td>
+          <td>通知 / 学科別進捗 / チャット監視 / 求人一覧 / 訪問チェック</td>
+          <td>全体管理・チャット監視・求人承認</td>
+        </tr>
+        <tr>
+          <td><strong>コーナー</strong></td>
+          <td>新卒 / 第二新卒 / 大学編入 / 逆オファー</td>
+          <td>4つの特設コーナー・LTV延長</td>
+        </tr>
+        <tr>
+          <td><strong>大学PR管理</strong></td>
+          <td>ダッシュボード / 大学情報編集 / 広告・バナー / スカウト / 説明会</td>
+          <td>KPI分析・スカウト・説明会管理</td>
+        </tr>
+        <tr>
+          <td><strong>学校紹介</strong></td>
+          <td>ヒーロー / 改正バナー / フロー図 / 検索 / 学校カード</td>
+          <td>加盟校ショーケース・高校向けCTA</td>
+        </tr>
+        <tr>
+          <td><strong>学校詳細</strong></td>
+          <td>学校概要 / 学科紹介 / 就職実績 / キャンパス / オープンキャンパス</td>
+          <td>5タブの学校情報詳細</td>
+        </tr>
+        <tr>
+          <td><strong>図書庫</strong></td>
+          <td>検索 / 書籍グリッド / 書籍詳細・逆検索パネル</td>
+          <td>本から人への逆検索</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===== SECTION 7: STRENGTHS ===== -->
+<section class="section section-alt" id="strengths">
+  <div class="container">
+    <div class="section-title fade-in">
+      <span class="overline">Strengths</span>
+      <h2>UstNextの5つの強み</h2>
+    </div>
+
+    <div class="card-grid card-grid-2">
+      <div class="card fade-in" style="border-left:4px solid var(--primary)">
+        <div class="badge badge-green mb-16">Strength 1</div>
+        <h3>専門学校完全特化 &mdash; 競合不在</h3>
+        <p class="text-light mt-8">マイナビ・リクナビは大学生中心、Wantedlyはベンチャー志向。専門学校の構造（学科＝職種、就職課、指定求人）に100%最適化したPFは存在しない。</p>
+      </div>
+      <div class="card fade-in" style="border-left:4px solid var(--accent)">
+        <div class="badge badge-blue mb-16">Strength 2</div>
+        <h3>入口から出口まで一気通貫</h3>
+        <p class="text-light mt-8">学校紹介ページで入学者を集め、入学後は就活支援、卒業後も第二新卒で継続。UstNextに加盟＝入学者も就職率も上がるインフラ。</p>
+      </div>
+      <div class="card fade-in" style="border-left:4px solid var(--orange)">
+        <div class="badge badge-orange mb-16">Strength 3</div>
+        <h3>3-Source Revenue</h3>
+        <p class="text-light mt-8">企業（求人・スカウト）＋ 大学（編入PR・広告）＋ 専門学校（将来課金）の3つの課金源。収益の多角化でリスク分散。</p>
+      </div>
+      <div class="card fade-in" style="border-left:4px solid var(--purple)">
+        <div class="badge badge-purple mb-16">Strength 4</div>
+        <h3>2026年制度改正のタイミング</h3>
+        <p class="text-light mt-8">学校教育法改正で専門学校の社会的評価が向上。大学編入の拡大で編入コーナーの需要が爆発。576校の大学が営業対象に。</p>
+      </div>
+    </div>
+    <div class="card fade-in mt-24" style="border-left:4px solid #ec4899;max-width:calc(50% - 12px)">
+      <div class="badge badge-red mb-16">Strength 5</div>
+      <h3>図書庫による差別化</h3>
+      <p class="text-light mt-8">就活PFに読書コミュニティを統合した例は他にない。本という共通の関心事が、就職マッチングの新しい軸になる。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 8: REVENUE ===== -->
+<section class="section" id="revenue">
+  <div class="container">
+    <div class="section-title fade-in">
+      <span class="overline">Revenue Model</span>
+      <h2>収益モデル</h2>
+    </div>
+
+    <!-- Company Pricing -->
+    <h3 class="fade-in mb-24">企業向けプラン</h3>
+    <div class="card-grid card-grid-4 fade-in">
+      <div class="card pricing-card">
+        <div class="plan-name">フリー</div>
+        <div class="plan-price">0<span>円/月</span></div>
+        <ul class="plan-features">
+          <li>企業ページ作成</li>
+          <li>求人1件掲載</li>
+          <li>PDF求人票アップロード</li>
+        </ul>
+      </div>
+      <div class="card pricing-card">
+        <div class="plan-name">スタンダード</div>
+        <div class="plan-price">3<span>万円/月</span></div>
+        <ul class="plan-features">
+          <li>求人無制限</li>
+          <li>ストーリー投稿</li>
+          <li>閲覧分析</li>
+          <li>チャット機能</li>
+        </ul>
+      </div>
+      <div class="card pricing-card featured">
+        <div class="plan-name">プレミアム</div>
+        <div class="plan-price">5<span>万円/月</span></div>
+        <ul class="plan-features">
+          <li>スカウト月30通</li>
+          <li>指定求人</li>
+          <li>学科ターゲティング</li>
+          <li>優先表示</li>
+          <li>全スタンダード機能</li>
+        </ul>
+      </div>
+      <div class="card pricing-card">
+        <div class="plan-name">エンタープライズ</div>
+        <div class="plan-price">10<span>万円〜/月</span></div>
+        <ul class="plan-features">
+          <li>全機能アクセス</li>
+          <li>専属サポート</li>
+          <li>カスタムレポート</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- University Pricing -->
+    <h3 class="fade-in mb-24 mt-64">大学向けプラン</h3>
+    <div class="card-grid card-grid-3 fade-in">
+      <div class="card pricing-card">
+        <div class="plan-name">ベーシック</div>
+        <div class="plan-price">1<span>万円/月</span></div>
+        <ul class="plan-features">
+          <li>プロフィールページ</li>
+        </ul>
+      </div>
+      <div class="card pricing-card featured">
+        <div class="plan-name">スタンダード</div>
+        <div class="plan-price">3<span>万円/月</span></div>
+        <ul class="plan-features">
+          <li>プロフィールページ</li>
+          <li>メインバナー広告</li>
+          <li>スカウト月10通</li>
+        </ul>
+      </div>
+      <div class="card pricing-card">
+        <div class="plan-name">プレミアム</div>
+        <div class="plan-price">5<span>万円/月</span></div>
+        <ul class="plan-features">
+          <li>バナー広告2種</li>
+          <li>ターゲティング</li>
+          <li>スカウト月30通</li>
+          <li>アクセス解析</li>
+          <li>説明会管理</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Revenue Potential -->
+    <h3 class="fade-in mb-24 mt-64">営業対象規模</h3>
+    <div class="fade-in">
+      <div class="revenue-bar">
+        <div class="bar-label">専門学校</div>
+        <div class="bar-track"><div class="bar-fill bar-orange" style="width:100%">約3,000校（60万人の学生）</div></div>
+      </div>
+      <div class="revenue-bar">
+        <div class="bar-label">編入受入大学</div>
+        <div class="bar-track"><div class="bar-fill bar-blue" style="width:60%">576校（リスト作成済）</div></div>
+      </div>
+      <div class="revenue-bar">
+        <div class="bar-label">採用企業</div>
+        <div class="bar-track"><div class="bar-fill bar-green" style="width:85%">数万社（IT/医療/美容/調理/建築等）</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 9: ROADMAP ===== -->
+<section class="section section-alt" id="roadmap">
+  <div class="container">
+    <div class="section-title fade-in">
+      <span class="overline">Roadmap</span>
+      <h2>実装優先度ロードマップ</h2>
+    </div>
+
+    <div class="timeline fade-in">
+      <!-- P0 -->
+      <div class="timeline-item">
+        <div class="phase-label p0">P0: MVP</div>
+        <h4>最小限の価値提供</h4>
+        <div class="card mt-8" style="padding:16px">
+          <table class="proposal-table" style="box-shadow:none;border:none">
+            <tbody>
+              <tr><td>学校別特設ページ（ID/PW制）</td><td class="text-light">企業&rarr;学校</td></tr>
+              <tr><td>PDF求人票アップロード</td><td class="text-light">企業</td></tr>
+              <tr><td>求人閲覧（学科フィルタ）</td><td class="text-light">学生</td></tr>
+              <tr><td>就職課管理画面</td><td class="text-light">就職課</td></tr>
+              <tr><td>チャット（就職課監視付き）</td><td class="text-light">全者</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- P1 -->
+      <div class="timeline-item p1">
+        <div class="phase-label p1">P1: 差別化</div>
+        <h4>差別化機能</h4>
+        <div class="card mt-8" style="padding:16px">
+          <table class="proposal-table" style="box-shadow:none;border:none">
+            <tbody>
+              <tr><td>Wantedly型企業ページ（What/Why/How）</td><td class="text-light">企業</td></tr>
+              <tr><td>学生プロフィール（LinkedIn型）</td><td class="text-light">学生</td></tr>
+              <tr><td>履歴書ビルダー（3段階公開）</td><td class="text-light">学生</td></tr>
+              <tr><td>新卒コーナー</td><td class="text-light">全者</td></tr>
+              <tr><td>モバイル最適化</td><td class="text-light">学生</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- P2 -->
+      <div class="timeline-item p2">
+        <div class="phase-label p2">P2: 成長</div>
+        <h4>成長機能</h4>
+        <div class="card mt-8" style="padding:16px">
+          <table class="proposal-table" style="box-shadow:none;border:none">
+            <tbody>
+              <tr><td>ストーリー（ブログ）機能</td><td class="text-light">企業</td></tr>
+              <tr><td>逆オファー型投稿</td><td class="text-light">学生/企業</td></tr>
+              <tr><td>大学編入コーナー + 大学PR管理画面</td><td class="text-light">大学/学生</td></tr>
+              <tr><td>第二新卒コーナー（LTV延長）</td><td class="text-light">卒業生</td></tr>
+              <tr><td>図書庫（読書登録 + 逆検索）</td><td class="text-light">全者</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- P3 -->
+      <div class="timeline-item p3">
+        <div class="phase-label p3">P3: インフラ化</div>
+        <h4>専門学校インフラ化</h4>
+        <div class="card mt-8" style="padding:16px">
+          <table class="proposal-table" style="box-shadow:none;border:none">
+            <tbody>
+              <tr><td>学校紹介ページ（ショーケース）</td><td class="text-light">高校生/教員/企業</td></tr>
+              <tr><td>学校詳細ページ（5タブ）</td><td class="text-light">高校生/教員</td></tr>
+              <tr><td>企業訪問チェックリスト</td><td class="text-light">就職課</td></tr>
+              <tr><td>スカウト機能（企業/大学）</td><td class="text-light">企業/大学</td></tr>
+              <tr><td>API連携（学校管理システム）</td><td class="text-light">専門学校</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA SECTION ===== -->
+<section class="cta-section">
+  <div class="container">
+    <h2>専門学校の未来を、つなげよう。</h2>
+    <p class="lead" style="color:rgba(255,255,255,0.85)">UstNextは、専門学校の「入口から出口まで」をデジタルでつなぐインフラです。<br>競合不在の市場で、先行者優位を確立しましょう。</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+      <a href="#" class="btn btn-white">プロトタイプを体験する</a>
+      <a href="#" class="btn btn-outline">お問い合わせ</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="proposal-footer">
+  <div class="container">
+    <p><strong>UstNext</strong> &mdash; 専門学校と企業をつなぐ、閉鎖型就職支援プラットフォーム</p>
+    <p class="mt-8">USTORY Inc. | 2026</p>
+  </div>
+</footer>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+// ===== NAV SCROLL =====
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// ===== ACTIVE NAV LINK =====
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 120) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+
+// ===== FADE IN ON SCROLL =====
+const fadeEls = document.querySelectorAll('.fade-in');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+fadeEls.forEach(el => observer.observe(el));
+
+// ===== COUNT UP ANIMATION =====
+const countEls = document.querySelectorAll('[data-count]');
+const countObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const target = parseInt(e.target.dataset.count);
+      if (target === 0) { e.target.textContent = '0'; countObserver.unobserve(e.target); return; }
+      let current = 0;
+      const step = Math.max(1, Math.floor(target / 60));
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) { current = target; clearInterval(timer); }
+        e.target.textContent = current.toLocaleString();
+      }, 16);
+      countObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+countEls.forEach(el => countObserver.observe(el));
+
+// ===== SMOOTH SCROLL =====
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+
+</body>
+</html>
